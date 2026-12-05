@@ -47,3 +47,10 @@ class HasFewerThan:
 
     def test(self, player):
         return getattr(player, self.attribute) < self.value   
+
+class Or:
+    def __init__(self, *matchers):
+        self._matchers = matchers
+
+    def test(self, player):
+        return any(matcher.test(player) for matcher in self._matchers)
