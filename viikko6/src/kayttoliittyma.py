@@ -8,6 +8,7 @@ class Kayttoliittyma:
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
         self._komentotehdas = Komentotehdas(self._sovelluslogiikka)
+        self._edellinen_komento = None
 
     def kaynnista(self):
         self._arvo_var = StringVar()
@@ -57,10 +58,16 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        komento = self._komentotehdas.hae(komento)
-        komento.suorita(arvo)
-
-        self._kumoa_painike["state"] = constants.NORMAL
+        if komento == Komento.KUMOA:
+            if self._edellinen_komento is not None:
+                self._edellinen_komento.kumoa()
+                self._edellinen_komento = None
+            self._kumoa_painike["state"] = constants.DISABLED
+        else:
+            komento_olio = self._komentotehdas.hae(komento)
+            komento_olio.suorita(arvo)
+            self._edellinen_komento = komento_olio
+            self._kumoa_painike["state"] = constants.NORMAL
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED

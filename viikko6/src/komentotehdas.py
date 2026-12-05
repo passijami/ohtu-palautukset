@@ -1,5 +1,5 @@
 from komento import Komento
-from komennot import Summa, Erotus, Nollaus, Kumoa, Tuntematon
+from komennot import Summa, Erotus, Nollaus, Tuntematon
 
 
 class Komentotehdas:
@@ -9,7 +9,6 @@ class Komentotehdas:
             Komento.SUMMA: Summa(io),
             Komento.EROTUS: Erotus(io),
             Komento.NOLLAUS: Nollaus(io),
-            Komento.KUMOA: Kumoa(io)
         }
 
     def hae(self, komento):
