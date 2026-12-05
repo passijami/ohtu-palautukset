@@ -1,18 +1,13 @@
 from enum import Enum
 from tkinter import ttk, constants, StringVar
-
-
-class Komento(Enum):
-    SUMMA = 1
-    EROTUS = 2
-    NOLLAUS = 3
-    KUMOA = 4
-
+from komento import Komento
+from komentotehdas import Komentotehdas
 
 class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
+        self._komentotehdas = Komentotehdas(self._sovelluslogiikka)
 
     def kaynnista(self):
         self._arvo_var = StringVar()
@@ -62,14 +57,8 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        if komento == Komento.SUMMA:
-            self._sovelluslogiikka.plus(arvo)
-        elif komento == Komento.EROTUS:
-            self._sovelluslogiikka.miinus(arvo)
-        elif komento == Komento.NOLLAUS:
-            self._sovelluslogiikka.nollaa()
-        elif komento == Komento.KUMOA:
-            pass
+        komento = self._komentotehdas.hae(komento)
+        komento.suorita(arvo)
 
         self._kumoa_painike["state"] = constants.NORMAL
 
